@@ -1,0 +1,10 @@
+step,rows_before,rows_after,reason
+Drop duplicate rows,4269,4244,Exact repeats add no information
+Standardise labels,4244,4244,"Fixed case, spaces, M/A, New Delhi"
+Drop price <= 0,4244,4242,Price cannot be zero or negative
+Drop km_driven == 0,4242,4241,Used car with 0 km is unrealistic
+Drop extreme price outliers,4241,4235,"Above Q3 + 3*IQR, likely typos"
+Fill owners with 'Unknown',4235,4235,"Keep rows, mark unknown"
+Fill engine_cc/mileage with group median,4235,4235,Median is robust to outliers
+Create features,4235,4235,"car_age, km_per_year, price_per_1000km, age_group"
+Encode and scale,4235,4235,"Ordinal owners, one-hot categories, standard-scaled numbers"
